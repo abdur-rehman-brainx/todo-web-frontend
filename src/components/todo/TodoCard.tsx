@@ -1,6 +1,7 @@
 import { Calendar, Pencil, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/common/Badge'
 import { getPriorityConfig } from '@/constants/priorities'
+import { TODO_STATUS } from '@/constants/todoStatus'
 import type { Todo } from '@/types/todo.types'
 import { formatDate, isOverdue } from '@/utils/formatDate'
 import { cn } from '@/utils/cn'
@@ -14,21 +15,22 @@ interface TodoCardProps {
 
 export function TodoCard({ todo, onToggle, onEdit, onDelete }: TodoCardProps) {
   const priorityConfig = getPriorityConfig(todo.priority)
-  const overdue = todo.status === 'active' && isOverdue(todo.dueDate)
+  const isCompleted = todo.status === TODO_STATUS.COMPLETED
+  const overdue = todo.status === TODO_STATUS.ACTIVE && isOverdue(todo.dueDate)
 
   return (
     <div
       className={cn(
         'group flex items-start gap-4 rounded-2xl border border-border bg-white p-4 transition-all hover:shadow-md',
-        todo.status === 'completed' && 'opacity-75',
+        isCompleted && 'opacity-75',
       )}
     >
       <input
         type="checkbox"
-        checked={todo.status === 'completed'}
+        checked={isCompleted}
         onChange={() => onToggle(todo.id)}
         className="mt-1 h-4 w-4 rounded border-gray-300 text-accent focus:ring-accent/30"
-        aria-label={`Mark "${todo.title}" as ${todo.status === 'completed' ? 'incomplete' : 'complete'}`}
+        aria-label={`Mark "${todo.title}" as ${isCompleted ? 'incomplete' : 'complete'}`}
       />
 
       <div className="min-w-0 flex-1">
@@ -36,7 +38,7 @@ export function TodoCard({ todo, onToggle, onEdit, onDelete }: TodoCardProps) {
           <h3
             className={cn(
               'font-medium text-gray-900',
-              todo.status === 'completed' && 'text-gray-400 line-through',
+              isCompleted && 'text-gray-400 line-through',
             )}
           >
             {todo.title}
@@ -47,7 +49,7 @@ export function TodoCard({ todo, onToggle, onEdit, onDelete }: TodoCardProps) {
           <p
             className={cn(
               'mt-1 text-sm text-muted',
-              todo.status === 'completed' && 'line-through',
+              isCompleted && 'line-through',
             )}
           >
             {todo.description}

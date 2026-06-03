@@ -1,3 +1,4 @@
+import { TODO_STATUS } from '@/constants/todoStatus'
 import { todoStorageService } from '@/services/todoStorageService'
 import type { CreateTodoPayload, Todo, UpdateTodoPayload } from '@/types/todo.types'
 
@@ -24,7 +25,7 @@ export const todoService = {
       title: payload.title,
       description: payload.description,
       priority: payload.priority,
-      status: 'active',
+      status: TODO_STATUS.ACTIVE,
       dueDate: payload.dueDate,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -70,7 +71,7 @@ export const todoService = {
     if (!todo) throw new Error('Todo not found')
 
     return this.update(userId, id, {
-      status: todo.status === 'active' ? 'completed' : 'active',
+      status: todo.status === TODO_STATUS.ACTIVE ? TODO_STATUS.COMPLETED : TODO_STATUS.ACTIVE,
     })
   },
 }

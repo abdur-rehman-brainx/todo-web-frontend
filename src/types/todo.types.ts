@@ -1,6 +1,9 @@
+import type { TodoStatus } from '@/constants/todoStatus'
+
+export type { TodoStatus }
+
 export type Priority = 'low' | 'medium' | 'high'
-export type TodoStatus = 'active' | 'completed'
-export type StatusFilter = 'all' | 'active' | 'completed'
+export type StatusFilter = 'all' | TodoStatus
 export type PriorityFilter = 'all' | Priority
 
 export interface Todo {

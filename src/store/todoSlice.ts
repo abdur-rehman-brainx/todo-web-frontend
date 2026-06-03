@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { TODO_STATUS } from '@/constants/todoStatus'
 import { todoService } from '@/services/todoService'
 import { logout } from '@/store/authSlice'
 import type { RootState } from '@/store'
@@ -156,10 +157,7 @@ export const { setStatusFilter, setPriorityFilter, setSearchFilter, clearTodoErr
 export const selectFilteredTodos = (state: RootState): Todo[] => {
   const { todos, filters } = state.todos
   return todos.filter((todo) => {
-    const matchesStatus =
-      filters.status === 'all' ||
-      (filters.status === 'active' && todo.status === 'active') ||
-      (filters.status === 'completed' && todo.status === 'completed')
+    const matchesStatus = filters.status === 'all' || filters.status === todo.status
     const matchesPriority =
       filters.priority === 'all' || todo.priority === filters.priority
     const searchLower = filters.search.toLowerCase()
@@ -175,9 +173,9 @@ export const selectTodoStats = (state: RootState): TodoStats => {
   const { todos } = state.todos
   return {
     total: todos.length,
-    active: todos.filter((t) => t.status === 'active').length,
-    completed: todos.filter((t) => t.status === 'completed').length,
-    overdue: todos.filter((t) => t.status === 'active' && isOverdue(t.dueDate)).length,
+    active: todos.filter((t) => t.status === TODO_STATUS.ACTIVE).length,
+    completed: todos.filter((t) => t.status === TODO_STATUS.COMPLETED).length,
+    overdue: todos.filter((t) => t.status === TODO_STATUS.ACTIVE && isOverdue(t.dueDate)).length,
   }
 }
 

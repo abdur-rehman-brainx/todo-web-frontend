@@ -1,14 +1,9 @@
 import { cn } from '@/utils/cn'
+import { SPINNER_SIZES, type SpinnerSize } from '@/constants/ui'
 
 interface SpinnerProps {
-  size?: 'sm' | 'md' | 'lg'
+  size?: SpinnerSize
   className?: string
-}
-
-const sizes = {
-  sm: 'h-4 w-4 border-2',
-  md: 'h-5 w-5 border-2',
-  lg: 'h-8 w-8 border-[3px]',
 }
 
 export function Spinner({ size = 'md', className }: SpinnerProps) {
@@ -16,7 +11,7 @@ export function Spinner({ size = 'md', className }: SpinnerProps) {
     <span
       className={cn(
         'inline-block animate-spin rounded-full border-white/30 border-t-white',
-        sizes[size],
+        SPINNER_SIZES[size],
         className,
       )}
       role="status"
